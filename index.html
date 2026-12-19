@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a19"><meta name="description" content="WILD MAP RUSSIA — карта природных мест России">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>WILD MAP RUSSIA</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">W</div><div><b>WILD MAP</b><small>RUSSIA · OUTDOOR EXPLORER</small></div></div>
+  <button id="locate" class="iconbtn" title="Моё местоположение">◎</button>
+</header>
+<main>
+  <section class="intro"><div><span class="eyebrow">ИССЛЕДУЙ РОССИЮ</span><h1>Твоя природа.<br><em>Твои маршруты.</em></h1><p>Горы, пещеры, стоянки и места для палаток — на одной карте.</p></div><div class="compass">✳</div></section>
+  <section class="filters" aria-label="Фильтры">
+    <button class="chip active" data-filter="all">Все места</button><button class="chip" data-filter="mountain">⛰ Горы</button>
+    <button class="chip" data-filter="cave">◉ Пещеры</button><button class="chip" data-filter="camp">⌂ Ночёвки</button>
+    <button class="chip" data-filter="water">≈ Вода</button>
+  </section>
+  <section class="mapwrap"><div id="map"></div><div class="maptag"><span class="pulse"></span> КАРТА РОССИИ</div><button id="zoomRussia" class="mapcontrol">⌖ Россия</button></section>
+  <section class="tools">
+    <label class="search"><span>⌕</span><input id="search" placeholder="Найти гору, пещеру, место..."></label>
+    <button id="addPlace" class="addbtn">＋ Добавить место</button>
+  </section>
+  <section class="elevation">
+    <div><span class="eyebrow">РЕЛЬЕФ И ВЫСОТА</span><h2>Узнай высоту точки</h2><p>Нажми на карту — приложение попробует определить высоту над уровнем моря.</p></div>
+    <div class="elevvalue"><strong id="elevationValue">—</strong><small id="elevationLabel">метров над уровнем моря</small></div>
+  </section>
+  <section class="placeshead"><div><span class="eyebrow">ПОДБОРКА</span><h2>Места для открытия</h2></div><span id="count" class="count">0 мест</span></section>
+  <section id="places" class="placegrid"></section>
+  <footer><span>WILD MAP RUSSIA</span><span>Создано для бережных путешествий</span></footer>
+</main>
+<nav class="bottomnav"><a class="selected" href="#map">⌖<small>Карта</small></a><a href="#places">▦<small>Места</small></a><a href="#elevationValue">⌁<small>Высоты</small></a><button id="navAdd">＋<small>Добавить</small></button></nav>
+<dialog id="detailDialog"><form method="dialog" class="dialogtop"><button class="close">×</button></form><div id="detailContent"></div></dialog>
+<dialog id="addDialog"><form id="placeForm" class="modalform">
+  <div class="modalhead"><div><span class="eyebrow">СООБЩЕСТВО WILD MAP</span><h2>Добавить место</h2></div><button type="button" class="close" id="closeAdd">×</button></div>
+  <label>Название<input name="name" required placeholder="Например, стоянка у озера"></label>
+  <label>Тип<select name="type"><option value="camp">Место для палатки / ночёвка</option><option value="mountain">Гора</option><option value="cave">Пещера</option><option value="water">Озеро / водопад</option></select></label>
+  <label>Описание<textarea name="description" rows="3" placeholder="Подход, вода, особенности места..."></textarea></label>
+  <div class="coords"><label>Широта<input name="lat" type="number" step="any" required placeholder="Координата"></label><label>Долгота<input name="lon" type="number" step="any" required placeholder="Координата"></label></div>
+  <label>Высота, м (если известна)<input name="alt" type="number" placeholder="Необязательно"></label>
+  <button class="submitbtn">Сохранить отметку</button><p class="hint">В демоверсии отметки и комментарии сохраняются только на этом устройстве.</p>
+</form></dialog>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js"></script>
+</body></html>
